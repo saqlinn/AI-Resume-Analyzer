@@ -1,73 +1,142 @@
-# Welcome to your Lovable project
+# AI Resume Analyzer
 
-## Project info
+An AI-powered resume analysis application that helps candidates evaluate their resumes, identify skill gaps, and understand how well their profiles align with target job roles.
 
-**URL**: https://lovable.dev/projects/ac0662dd-157a-4af5-90c0-7882a2500c5f
+## Live Application
 
-## How can I edit this code?
+- **Frontend:** https://ai-resume-analyzer-steel-theta.vercel.app/
+- **Backend API (Render):** https://backend-for-ats-model.onrender.com
 
-There are several ways of editing your application.
+## Screenshots
 
-**Use Lovable**
+### Resume Analyzer Dashboard
+<img width="947" height="453" alt="Screenshot 2026-11-28 215014" src="https://github.com/user-attachments/assets/bb5841c0-79c6-4fcb-850b-ba778ef3affc" />
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/ac0662dd-157a-4af5-90c0-7882a2500c5f) and start prompting.
+### Resume Analysis Results
+<img width="943" height="461" alt="image" src="https://github.com/user-attachments/assets/afbd3c7f-6c93-45a5-a84b-01e6523823a2" />
 
-Changes made via Lovable will be committed automatically to this repo.
+## Overview
 
-**Use your preferred IDE**
+The application analyzes uploaded resumes and presents insights that can help candidates improve their profiles. It extracts relevant information, evaluates skills, highlights areas for improvement, and provides job-role matching insights through a web interface.
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+## Key Features
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+- Resume upload and analysis.
+- Resume information and skill extraction.
+- ATS-oriented resume evaluation.
+- Identification of missing or relevant skills.
+- Resume improvement suggestions.
+- Job-role relevance and matching insights.
 
-Follow these steps:
+## Technology Stack
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+| Area | Technology |
+|---|---|
+| Frontend | React, TypeScript |
+| Build Tool | Vite |
+| UI | Tailwind CSS, shadcn/ui |
+| Backend API | Python, FastAPI |
+| Machine Learning | scikit-learn |
+| Data Services | Supabase |
+| Frontend Deployment | Vercel |
+| Backend Deployment | Render |
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+## Requirements
 
-# Step 3: Install the necessary dependencies.
-npm i
+- Python 3.10+
+- Node.js (LTS recommended)
+- npm
+- Git
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
+## Installation and Setup
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/saqlinn/AI-Resume-Analyzer.git
+cd AI-Resume-Analyzer
+```
+
+### 2. Set up the frontend
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
+
+```bash
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+Open the local URL printed in your terminal.
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+### 3. Set up the backend
 
-**Use GitHub Codespaces**
+Create and activate a Python virtual environment:
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+**Windows PowerShell**
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+```
 
-## What technologies are used for this project?
+**macOS / Linux**
+```bash
+python -m venv .venv
+source .venv/bin/activate
+```
 
-This project is built with:
+Install backend dependencies using the backend's requirements file:
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+```bash
+pip install -r requirements.txt
+```
 
-## How can I deploy this project?
+Configure the environment variables required by the backend in a `.env` file. Do not commit API keys, credentials, or other secrets.
 
-Simply open [Lovable](https://lovable.dev/projects/ac0662dd-157a-4af5-90c0-7882a2500c5f) and click on Share -> Publish.
+Start the API using the backend entry point configured in your project. For example, if the FastAPI application instance is `app` in `main.py`:
 
-## Can I connect a custom domain to my Lovable project?
+```bash
+uvicorn main:app --reload
+```
 
-Yes, you can!
+If the entry point is inside a package or subdirectory, adjust the module path accordingly.
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+## How It Works
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+1. The user uploads a resume.
+2. The backend extracts relevant resume information.
+3. The analysis pipeline identifies skills and evaluates role relevance.
+4. The application highlights detected skills and potential gaps.
+5. The results are returned to the frontend for the user to review.
+
+## Project Structure
+
+```text
+AI-Resume-Analyzer/
+├── public/             # Static assets
+├── src/                # Frontend application
+├── supabase/           # Supabase configuration and resources
+├── package.json        # Frontend dependencies and scripts
+├── vite.config.ts      # Vite configuration
+└── README.md
+```
+
+The backend may be maintained in a separate directory or repository; follow its own project structure and requirements when setting it up locally.
+
+## Deployment
+
+- **Frontend deployment:** Vercel
+  https://ai-resume-analyzer-steel-theta.vercel.app/
+- **Backend deployment:** Render
+  https://backend-for-ats-model.onrender.com
+
+## Author
+
+**Saqlin Mustaq M**
+
+- GitHub: https://github.com/saqlinn
+- LinkedIn: https://www.linkedin.com/in/saqlin-mustaq-94021129a/
